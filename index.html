@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CHECKLIST FLEXO GENERAL — Sofía · Aportes Rodolfo Moscoso</title>
+  <meta name="description" content="Checklist Flexo General simple: marcar, guardar, exportar y reiniciar. Sofía — Aportes de Rodolfo Moscoso." />
+  <style>
+    :root{
+      --bg:#0b0e14;--panel:#111827;--muted:#93a4b5;--text:#e9eef6;--accent:#8b5cf6;--ok:#22c55e;--warn:#f59e0b;--border:#1f2a44;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,Helvetica,Arial,sans-serif;background:radial-gradient(1200px 800px at 10% 0%,#0f1422,var(--bg));color:var(--text)}
+    header{padding:24px 16px;text-align:center;border-bottom:1px solid var(--border);background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0))}
+    header .tag{display:inline-block;margin-bottom:8px;padding:6px 10px;border-radius:999px;border:1px solid rgba(139,92,246,.35);color:#d7c6ff;background:rgba(139,92,246,.1);font-weight:700;letter-spacing:.35px;font-size:12px;text-transform:uppercase}
+    header h1{margin:6px 0 4px;font-size:26px}
+    header p{margin:0;color:var(--muted);font-size:14px}
+
+    .container{max-width:980px;margin:22px auto 80px;padding:0 16px}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,.01));border:1px solid var(--border);border-radius:16px;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.03);margin-bottom:14px}
+
+    .grid{display:grid;gap:12px}
+    .grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media(max-width:800px){.grid.cols-2{grid-template-columns:1fr}}
+
+    label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+    input[type=text],input[type=date],textarea{width:100%;padding:12px;background:#0f1729;color:var(--text);border:1px solid var(--border);border-radius:12px;outline:none;transition:border-color .2s ease,box-shadow .2s ease}
+    input:focus,textarea:focus{border-color:#334155;box-shadow:0 0 0 3px rgba(139,92,246,.2)}
+    textarea{min-height:70px;resize:vertical}
+
+    .section{border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:12px;background:rgba(234,179,8,.03)}
+    .section h3{margin:0 0 8px;font-size:16px}
+
+    .chk{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;padding:10px;border-radius:12px;border:1px dashed var(--border);background:rgba(255,255,255,.02)}
+    .chk input[type=checkbox]{width:18px;height:18px;margin-top:2px}
+
+    .actions{display:flex;gap:8px;flex-wrap:wrap}
+    .btn{background:linear-gradient(180deg,#1a2440,#141e36);color:var(--text);border:1px solid var(--border);padding:10px 14px;border-radius:12px;cursor:pointer;font-weight:700;font-size:13px;letter-spacing:.2px}
+    .btn:hover{transform:translateY(-1px);border-color:#2d3a5e;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+    .btn.primary{background:linear-gradient(180deg,#7c3aed,#5b21b6);border-color:#5b21b6}
+    .btn.ok{background:linear-gradient(180deg,#16a34a,#15803d);border-color:#15803d}
+    .btn.warn{background:linear-gradient(180deg,#c07d13,#a5670f);border-color:#7f5211}
+    .btn.ghost{background:transparent}
+
+    .muted{color:var(--muted);font-size:12px}
+    .pill{padding:4px 8px;border-radius:999px;background:rgba(139,92,246,.12);color:#d7c6ff;border:1px solid rgba(139,92,246,.25);font-size:12px}
+
+    .progress{height:10px;background:#0f1729;border:1px solid var(--border);border-radius:999px;overflow:hidden}
+    .progress>div{height:100%;background:linear-gradient(90deg,#f59e0b,#a78bfa,#22d3ee);width:0%;transition:width .2s ease}
+
+    .saved{font-size:13px}
+    .saved table{width:100%;border-collapse:collapse}
+    .saved th,.saved td{border-bottom:1px solid var(--border);padding:8px;text-align:left;font-size:12px}
+
+    @media print{.actions,.export,.saved{display:none} body{background:#fff;color:#000} .card,.section{box-shadow:none!important}}
+  </style>
+</head>
+<body>
+  <header>
+    <span class="tag">check list sofía — aportes Rodolfo Moscoso</span>
+    <h1>CHECKLIST FLEXO GENERAL</h1>
+    <p>Marca los ítems, llena los datos y guarda el registro. Luego el formulario se reinicia para el siguiente trabajo.</p>
+  </header>
+
+  <div class="container">
+    <div class="card">
+      <div class="grid cols-2">
+        <div>
+          <label>Nombre del trabajo / Proyecto *</label>
+          <input type="text" id="trabajo" placeholder="Ej. Bolsa Café 250g – Nueva imagen" required />
+        </div>
+        <div>
+          <label>Diseñador(a) *</label>
+          <input type="text" id="disenador" placeholder="Nombre del diseñador" required />
+        </div>
+        <div>
+          <label>Cliente *</label>
+          <input type="text" id="cliente" placeholder="Ej. Don Café" required />
+        </div>
+        <div>
+          <label>Lugar de impresión *</label>
+          <input type="text" id="lugar" placeholder="Nombre de la imprenta / ciudad" required />
+        </div>
+        <div>
+          <label>Fecha</label>
+          <input type="date" id="fecha" />
+        </div>
+        <div style="display:flex;gap:6px;align-items:end">
+          <div>
+            <label>Progreso</label>
+            <div class="progress"><div id="progressBar"></div></div>
+          </div>
+          <span class="pill" id="pill">0 / 0</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="sections"></div>
+
+    <div class="card actions">
+      <button class="btn ghost" id="marcarTodos">Marcar todos</button>
+      <button class="btn" id="limpiarChecks">Limpiar checks</button>
+      <div style="flex:1"></div>
+      <button class="btn" id="imprimir">Imprimir / PDF</button>
+      <button class="btn warn" id="limpiarForm">Limpiar formulario</button>
+      <button class="btn ok" id="guardar">Guardar registro</button>
+    </div>
+
+    <div class="card export">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <strong>Registros guardados en este navegador:</strong>
+        <span class="pill" id="countReg">0</span>
+        <div style="flex:1"></div>
+        <button class="btn" id="exportJSON">Exportar JSON</button>
+        <button class="btn" id="exportCSV">Exportar CSV</button>
+        <button class="btn warn" id="borrarReg">Borrar todos los registros</button>
+      </div>
+      <div class="saved" id="savedList" style="margin-top:10px"></div>
+      <div class="muted" style="margin-top:8px">Los registros se guardan únicamente en <strong>este</strong> navegador (localStorage). Puedes exportarlos para compartir.</div>
+    </div>
+  </div>
+
+  <script>
+    // ===== Modelo del checklist =====
+    const SECTIONS = [
+      {title:"1. DIELINE / PLANO", items:[
+        "Dieline correcto y actualizado",
+        "Medidas finales verificadas",
+        "Hendidos, cortes y perforaciones bien ubicados",
+        "Zonas no imprimibles marcadas"
+      ]},
+      {title:"2. ARCHIVO", items:[
+        "Archivo AI + PDF/X limpio",
+        "Tipografías convertidas a curvas",
+        "Imágenes incrustadas o vinculadas correctamente",
+        "Resolución mínima 300 dpi",
+        "Sin transparencias ni efectos problemáticos",
+        "Capas ordenadas: dieline / arte / blanco / barniz / troquel / notas"
+      ]},
+      {title:"3. COLOR", items:[
+        "Colores definidos en CMYK / Pantone / GCMI",
+        "Cantidad de colores correcta (según orden)",
+        "Overprint revisado (negro pequeño en sobreimpresión)",
+        "Trapping aplicado en todos los colores necesarios"
+      ]},
+      {title:"4. TIPOGRAFÍA Y LÍNEAS", items:[
+        "Tamaños mínimos de texto respetados",
+        "Líneas en grosor mínimo adecuado",
+        "Evitar textos invertidos demasiado pequeños"
+      ]},
+      {title:"5. ZONAS CRÍTICAS", items:[
+        "No hay elementos sobre hendidos, ranuras o dobleces",
+        "Evitar colocar arte sobre la pestaña de pegado (si aplica)",
+        "Márgenes de seguridad respetados (3–5 mm)"
+      ]},
+      {title:"6. TROQUEL (SI APLICA)", items:[
+        "Troquel coincide con el arte",
+        "Ventanas, cortes y scrap correctamente indicados"
+      ]},
+      {title:"7. ELEMENTOS ESPECIALES", items:[
+        "Barniz separado en capa independiente",
+        "Blanco de apoyo separado en capa independiente",
+        "Hot stamping / foil / relieves correctamente señalados"
+      ]},
+      {title:"8. MARCAS Y CONTROL", items:[
+        "Marcas de registro incluidas",
+        "Barras de color incluidas",
+        "Guías y flechas de orientación",
+        "Sentido de impresión especificado"
+      ]},
+      {title:"9. CONTENIDO", items:[
+        "Datos revisados (textos, teléfonos, códigos, ingredientes, etc.)",
+        "Códigos de barras legibles y en tamaño correcto"
+      ]},
+      {title:"10. ENTREGA DEL PAQUETE", items:[
+        "Carpeta final organizada",
+        "AI + PDF finales incluidos",
+        "Planos actualizados incluidos",
+        "Notas técnicas incluidas"
+      ]}
+    ];
+
+    // ===== Render dinámico de secciones =====
+    const root = document.getElementById('sections');
+    const allCbs = [];
+
+    function renderSections(){
+      root.innerHTML = '';
+      SECTIONS.forEach((sec, sIdx)=>{
+        const box = document.createElement('div');
+        box.className = 'section';
+        const h = document.createElement('h3');
+        h.textContent = sec.title;
+        box.appendChild(h);
+        sec.items.forEach((label,iIdx)=>{
+          const row = document.createElement('label');
+          row.className = 'chk';
+          const id = `s${sIdx}i${iIdx}`;
+          row.innerHTML = `<input type="checkbox" id="${id}"><div>${label}</div>`;
+          box.appendChild(row);
+          const cb = row.querySelector('input');
+          allCbs.push(cb);
+          cb.addEventListener('change', updateProgress);
+        });
+        root.appendChild(box);
+      });
+      updateProgress();
+    }
+
+    function updateProgress(){
+      const total = allCbs.length;
+      const done = allCbs.filter(c=>c.checked).length;
+      const pct = total? Math.round(done/total*100) : 0;
+      document.getElementById('progressBar').style.width = pct+'%';
+      document.getElementById('pill').textContent = `${done} / ${total}`;
+    }
+
+    function todayISO(){
+      const d = new Date();
+      const p = n => String(n).padStart(2,'0');
+      return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;
+    }
+
+    // ===== Guardado local =====
+    const KEY = 'flexo_checklist_registros_v1';
+    const registros = loadAll();
+
+    function loadAll(){
+      try{ return JSON.parse(localStorage.getItem(KEY)) || []; }catch{ return []; }
+    }
+    function saveAll(){
+      localStorage.setItem(KEY, JSON.stringify(registros));
+      renderSaved();
+    }
+
+    function sanitize(s){
+      return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,60);
+    }
+
+    // Columnas planas para CSV
+    const FLAT_KEYS = (()=>{
+      const arr = [];
+      SECTIONS.forEach(sec=>sec.items.forEach(lbl=>arr.push(sanitize(lbl))));
+      return arr;
+    })();
+
+    function getForm(){
+      const meta = {
+        trabajo: document.getElementById('trabajo').value.trim(),
+        disenador: document.getElementById('disenador').value.trim(),
+        cliente: document.getElementById('cliente').value.trim(),
+        lugar: document.getElementById('lugar').value.trim(),
+        fecha: document.getElementById('fecha').value || todayISO(),
+        timestamp: new Date().toISOString()
+      };
+      const checks = [];
+      SECTIONS.forEach((sec,sIdx)=>{
+        sec.items.forEach((lbl,iIdx)=>{
+          const id = `s${sIdx}i${iIdx}`;
+          const cb = document.getElementById(id);
+          checks.push({section: sec.title, label: lbl, ok: !!cb?.checked});
+        });
+      });
+      return {meta, checks};
+    }
+
+    function validate(meta){
+      if(!meta.trabajo || !meta.disenador || !meta.cliente || !meta.lugar){
+        alert('Completa: Trabajo, Diseñador, Cliente y Lugar de impresión.');
+        return false;
+      }
+      return true;
+    }
+
+    function clearForm(){
+      document.getElementById('trabajo').value='';
+      document.getElementById('disenador').value='';
+      document.getElementById('cliente').value='';
+      document.getElementById('lugar').value='';
+      // Fecha queda (o se auto-rellena al cargar)
+      allCbs.forEach(c=>c.checked=false);
+      updateProgress();
+    }
+
+    function toFlatRow(entry){
+      const row = {
+        timestamp: entry.meta.timestamp,
+        fecha: entry.meta.fecha,
+        trabajo: entry.meta.trabajo,
+        disenador: entry.meta.disenador,
+        cliente: entry.meta.cliente,
+        lugar: entry.meta.lugar
+      };
+      // Inicializa todas las columnas a false
+      FLAT_KEYS.forEach(k=>row[k]=false);
+      entry.checks.forEach(ch=>{
+        const k = sanitize(ch.label);
+        row[k] = !!ch.ok;
+      });
+      return row;
+    }
+
+    function renderSaved(){
+      document.getElementById('countReg').textContent = String(registros.length);
+      const box = document.getElementById('savedList');
+      if(registros.length===0){ box.innerHTML = '<div class="muted">No hay registros guardados aún.</div>'; return; }
+      const last = registros.slice(-5).reverse();
+      let html = '<table><thead><tr><th>Fecha</th><th>Trabajo</th><th>Diseñador</th><th>Cliente</th><th>Lugar</th><th>Checks OK</th></tr></thead><tbody>';
+      last.forEach(e=>{
+        const ok = e.checks.filter(x=>x.ok).length;
+        const total = e.checks.length;
+        html += `<tr><td>${e.meta.fecha}</td><td>${e.meta.trabajo}</td><td>${e.meta.disenador}</td><td>${e.meta.cliente}</td><td>${e.meta.lugar}</td><td>${ok}/${total}</td></tr>`;
+      });
+      html += '</tbody></table>';
+      box.innerHTML = html;
+    }
+
+    function exportJSON(){
+      const blob = new Blob([JSON.stringify(registros,null,2)], {type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'checklist_flexo_registros.json';
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    }
+
+    function exportCSV(){
+      if(registros.length===0){ alert('No hay registros para exportar.'); return; }
+      const rows = registros.map(toFlatRow);
+      const headers = Object.keys(rows[0]);
+      const esc = v => {
+        const s = String(v);
+        return /[",\n]/.test(s) ? '"'+s.replace(/"/g,'""')+'"' : s;
+      }
+      const csv = [headers.join(',')].concat(rows.map(r=>headers.map(h=>esc(r[h])).join(','))).join('\n');
+      const blob = new Blob([csv], {type:'text/csv'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'checklist_flexo_registros.csv';
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    }
+
+    // ===== Listeners =====
+    document.getElementById('guardar').addEventListener('click', ()=>{
+      const data = getForm();
+      if(!validate(data.meta)) return;
+      registros.push(data);
+      saveAll();
+      alert('✅ Registro guardado. El formulario se reiniciará para un nuevo trabajo.');
+      clearForm();
+    });
+    document.getElementById('imprimir').addEventListener('click', ()=>window.print());
+    document.getElementById('limpiarForm').addEventListener('click', ()=>{ if(confirm('¿Limpiar todos los campos y checks?')) clearForm(); });
+    document.getElementById('marcarTodos').addEventListener('click', ()=>{ allCbs.forEach(c=>c.checked=true); updateProgress(); });
+    document.getElementById('limpiarChecks').addEventListener('click', ()=>{ allCbs.forEach(c=>c.checked=false); updateProgress(); });
+    document.getElementById('borrarReg').addEventListener('click', ()=>{
+      if(confirm('¿Borrar TODOS los registros guardados en este navegador?')){
+        registros.length = 0; saveAll();
+      }
+    });
+    document.getElementById('exportJSON').addEventListener('click', exportJSON);
+    document.getElementById('exportCSV').addEventListener('click', exportCSV);
+
+    // ===== Init =====
+    renderSections();
+    const f = document.getElementById('fecha');
+    if(!f.value) f.value = todayISO();
+    renderSaved();
+  </script>
+</body>
+</html>
